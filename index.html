@@ -33,6 +33,20 @@
             font-size: 14px;
         }
 
+        /* Job market callout below the intro */
+        .job-market {
+            margin: 10px 2.5% 0 2.5%;
+            padding: 12px 16px;
+            background: #fdf0f4;
+            border-left: 4px solid #e88aa8;
+            border-radius: 4px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .job-market a {
+            font-size: inherit;
+        }
+
         /* Year dividers in Selected Publications */
         .year-divider td {
             padding: 18px 0 6px 0;
@@ -86,6 +100,11 @@
                 </tbody>
               </table>
 
+              <!-- Job Market -->
+              <div class="job-market">
+                🎓 <b>I am on the job market this year!</b> My research focuses on spatially intelligent embodied agents with world models. Feel free to <a href="mailto:yuezhan@cs.unc.edu">reach out</a>!
+              </div>
+
               <!-- News Section -->
               <h2>News</h2>
               <table style="width:100%; margin:auto;">
@@ -134,6 +153,29 @@
               <table style="width:100%; margin:auto;">
                 <tbody>
                   <!-- Publication 1 -->
+                  <tr class="publication">
+                    <td width="40%" valign="middle">
+                      <img class="publication-img" src="images/videocos.png">
+                    </td>
+                    <td width="60%" valign="middle">
+                      <a href="https://videocos.github.io/">
+                        <span class="papertitle">VideoCoS: When Do Executable World States Help Video Reasoning and Generation?</span>
+                      </a>
+                      <br>
+                      <a href="https://yui010206.github.io/">Shoubin Yu*</a>,
+                      <a href="https://daeunni.github.io/">Daeun Lee*</a>,
+                      <a href="https://zunwang1.github.io/">Zun Wang</a>,
+                      <a href="https://hl-hanlin.github.io/">Han Lin</a>,
+                      <strong>Yue Zhang</strong>,
+                      <a href="https://www.cs.unc.edu/~mbansal/">Mohit Bansal</a>
+                      <br>
+                      <em>Preprint</em>, 2026
+                      <br>
+                      <a href="https://arxiv.org/abs/2611.35375">ArXiv</a>/
+                      <a href="https://github.com/Yui010206/VideoCoS-code">Code</a>
+                    </td>
+                  </tr>
+
                   <tr class="publication">
                     <td width="40%" valign="middle">
                       <video class="publication-img" width="320" height="240" controls autoplay muted loop playsinline>
@@ -303,7 +345,7 @@
 
                    <tr class="publication">
                      <td width="40%" valign="middle">
-                      <img class="publication-img" src="images/AVIC.png">
+                      <img class="publication-img" src="images/avic_looped.gif">
                     </td>
                     <td width="60%" valign="middle">
                       <a href="https://www.arxiv.org/abs/2602.08236">
@@ -327,7 +369,10 @@
                   </tr>
                   <tr class="publication">
                     <td width="40%" valign="middle">
-                     <img class="publication-img" src="images/EgoMemReason.png">
+                     <video class="publication-img" width="320" height="240" controls autoplay muted loop playsinline>
+                       <source src="images/egomemreason_fig1.mp4" type="video/mp4">
+                       Your browser does not support the video tag.
+                     </video>
                    </td>
                    <td width="60%" valign="middle">
                      <a href="https://egomemreason.github.io/">
