@@ -48,6 +48,30 @@
             font-size: inherit;
         }
 
+        /* Papers under each research-agenda pillar, aligned with the map panels */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: 772fr 896fr 770fr;
+            column-gap: 1.8%;
+            padding: 0 1% 0 0.8%;
+            margin-top: 10px;
+        }
+        .agenda-col {
+            padding: 8px 12px;
+            border-top: 3px solid;
+            border-radius: 0 0 6px 6px;
+        }
+        .agenda-col.c1 { border-color: #7d93a6; background: #f4f7fa; }
+        .agenda-col.c2 { border-color: #8f82b0; background: #f6f3fa; }
+        .agenda-col.c3 { border-color: #7f9474; background: #f4f7f1; }
+        .agenda-head { font-size: 14.5px; line-height: 1.35; color: #3a4452; margin-bottom: 6px; min-height: 2.7em; font-weight: 600; }
+        .agenda-col ul { margin: 0; padding: 0; list-style: none; }
+        .agenda-col li { font-size: 14px; line-height: 1.6; white-space: nowrap; }
+        .agenda-col.split ul { display: grid; grid-template-columns: auto auto; column-gap: 18px; justify-content: start; }
+        .agenda-col .venue { color: #6b7482; font-size: 12px; }
+        @media screen and (max-width: 768px) {
+            .agenda-grid { grid-template-columns: 1fr; row-gap: 10px; padding: 0; }
+        }
         /* Research map and additional research interests */
         .research-map {
             width: 100%;
@@ -63,59 +87,30 @@
             text-transform: uppercase;
             color: #6b7482;
         }
-        .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-        }
+        .interest-grid { display: flex; flex-direction: column; }
         .interest {
-            padding: 0 12px;
-            border-left: 1px solid #e3e6ea;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            align-items: center;
+            padding: 7px 0;
+            border-top: 1px solid #eceef1;
         }
-        .interest:first-child {
-            padding-left: 0;
-            border-left: none;
-        }
+        .interest:first-child { border-top: none; }
         .interest-head {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 6px;
             font-weight: 700;
             font-size: 15px;
-            line-height: 1.3;
         }
-        .interest-head svg {
-            flex: none;
-            margin-top: 1px;
-        }
-        .interest p {
-            margin: 6px 0;
-            font-size: 14px;
-            line-height: 1.4;
-            color: #3a4452;
-        }
-        .interest ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-        .interest li {
-            font-size: 14px;
-            line-height: 1.55;
-            white-space: nowrap;
-        }
-        .interest .venue {
-            color: #6b7482;
-            font-size: 12px;
-        }
+        .interest-head svg { flex: none; }
+        .interest p { display: none; }
+        .interest ul { margin: 0; padding: 0; list-style: none; }
+        .interest li { display: inline; font-size: 14px; white-space: nowrap; }
+        .interest li:not(:last-child)::after { content: "·"; color: #9aa1ab; margin: 0 7px 0 6px; }
+        .interest .venue { color: #6b7482; font-size: 12px; }
         @media screen and (max-width: 768px) {
-            .interest-grid {
-                grid-template-columns: repeat(2, 1fr);
-                row-gap: 18px;
-            }
-            .interest:nth-child(3) {
-                padding-left: 0;
-                border-left: none;
-            }
+            .interest { grid-template-columns: 1fr; row-gap: 4px; }
         }
 
         /* Year dividers in Selected Publications */
@@ -202,11 +197,41 @@
                 </tbody>
               </table>
               
-              <h2>Research Agenda</h2>
+              <h2>Core Research Agenda</h2>
               <p>My research develops <b>spatially intelligent embodied agents</b> that can understand, reason about, and interact with the physical world, through three interconnected directions:</p>
               <a href="images/research_map.png"><img class="research-map" src="images/research_map.png" alt="Research map: reasoning under uncertainty, adaptive imagination, and learning from failure"></a>
+              <div class="agenda-grid">
+                <div class="agenda-col c1">
+                  <div class="agenda-head">Spatial Understanding from Limited Viewpoints</div>
+                  <ul>
+                    <li><a href="https://arxiv.org/pdf/2410.03878">SPARTUN3D</a> <span class="venue">(ICLR’25)</span></li>
+                    <li><a href="https://zhangyuejoslin.github.io/spatialuncertain/">SpatialUncertain</a> <span class="venue">(arXiv’26)</span></li>
+                    <li><a href="https://noahfrahm.github.io/Prune-Then-Plan-project-page/">Prune-Then-Plan</a> <span class="venue">(CVPR’26 Findings)</span></li>
+                    <li><a href="https://arxiv.org/abs/2407.07035">VLN Survey</a> <span class="venue">(TMLR’24)</span></li>
+                    <li><a href="https://arxiv.org/pdf/2302.09230.pdf">VLN-Trans</a> <span class="venue">(ACL’23)</span></li>
+                  </ul>
+                </div>
+                <div class="agenda-col c2 split">
+                  <div class="agenda-head">Reasoning Beyond the Seen World</div>
+                  <ul>
+                    <li><a href="https://www.arxiv.org/abs/2602.08236">AViC</a> <span class="venue">(NeurIPS’26)</span></li>
+                    <li><a href="https://arxiv.org/abs/2610.37437">ImagiRep</a> <span class="venue">(arXiv’26)</span></li>
+                    <li><a href="https://videocos.github.io/">VideoCoS</a> <span class="venue">(arXiv’26)</span></li>
+                    <li><a href="https://woven-ai.github.io/">WOVEN</a> <span class="venue">(arXiv’26)</span></li>
+                  </ul>
+                </div>
+                <div class="agenda-col c3">
+                  <div class="agenda-head">Generating the Worlds an Agent Needs</div>
+                  <ul>
+                    <li><a href="https://arxiv.org/abs/2511.14086">DEER-3D</a> <span class="venue">(ECCV’26)</span></li>
+                    <li><a href="https://zhangyuejoslin.github.io/WEDGE/">WEDGE</a> <span class="venue">(arXiv’26)</span></li>
+                    <li><a href="https://arxiv.org/pdf/2508.07642">SkillNav</a> <span class="venue">(ACL’26)</span></li>
+                    <li><a href="https://arxiv.org/abs/2605.14269">PhyMotion</a> <span class="venue">(NeurIPS’26)</span></li>
+                  </ul>
+                </div>
+              </div>
 
-              <h3 class="interest-title">Additional Research Interests</h3>
+              <h3 class="interest-title">Research Foundations &amp; Extensions</h3>
               <div class="interest-grid">
                 <div class="interest">
                   <div class="interest-head"><svg fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="22" height="22" stroke="#557a9e"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Video Understanding &amp; Reasoning</span></div>
@@ -220,7 +245,6 @@
                   <div class="interest-head"><svg fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="22" height="22" stroke="#8a6d4b"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><span>Video Generation &amp; World Models</span></div>
                   <p>Physically grounded, controllable, and world-consistent video generation.</p>
                   <ul>
-                    <li><a href="https://arxiv.org/abs/2605.14269">PhyMotion</a> <span class="venue">(NeurIPS’26)</span></li>
                     <li><a href="https://arxiv.org/abs/2602.14941">AnchorWeave</a> <span class="venue">(ECCV’26)</span></li>
                     <li><a href="https://arxiv.org/abs/2511.17450">SketchVerify</a> <span class="venue">(WACV’27)</span></li>
                     <li><a href="https://arxiv.org/abs/2505.21876">EPiC</a> <span class="venue">(ICML’26)</span></li>
